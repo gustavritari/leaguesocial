@@ -1,135 +1,162 @@
 # League Social
 
-League Social är en social applikation riktad mot spelare av
-League of Legends. Applikationen låter användare skapa inlägg,
-diskutera genom kommentarer, gilla inlägg och skapa vänskapsrelationer
-med andra användare.
+League Social is a social application aimed at League of Legends
+players. The application allows users to create posts, participate
+in discussions through comments, like posts, and establish friendships
+with other users.
 
-Användare kan även välja sin favorit-champion, som visas på deras
-profil tillsammans med championens namn, titel och profilbild.
+Users can also select their favourite champion, which is displayed
+on their profile alongside the champion's name, title, and profile image.
 
-Projektet består av en Flutter-klient och en Flask-baserad backend
-med en SQL-databas.
-
----
-
-## Funktioner
-
-Applikationen innehåller bland annat:
-
-- Registrering och inloggning
-- JWT-baserad autentisering
-- Skapa och ta bort inlägg
-- Kommentera inlägg
-- Ta bort egna kommentarer
-- Ägaren av ett inlägg kan moderera kommentarer på sitt inlägg
-- Gilla och ta bort likes från inlägg
-- Socialt flöde med egna och vänners inlägg
-- Användarprofiler
-- Favorit-champion
-- Skicka och ta emot vänförfrågningar
-- Acceptera och neka vänförfrågningar
-- Återkalla skickade vänförfrågningar
-- Ta bort vänner
-- Light och dark mode
-- Anpassade layouter för portrait och landscape
-- Navigation med go_router
+The project consists of a Flutter client and a Flask-based backend
+with an SQL database.
 
 ---
 
-## Projektstruktur
+## Features
 
-Projektet består av två huvudsakliga delar:
+The application includes the following features:
+
+- User registration and login
+- JWT-based authentication
+- Create and delete posts
+- Comment on posts
+- Delete own comments
+- Post owners can moderate comments on their posts
+- Like and unlike posts
+- Social feed containing posts from users and their friends
+- User profiles
+- Favourite champion selection
+- Send and receive friend requests
+- Accept and decline friend requests
+- Withdraw sent friend requests
+- Remove friends
+- Light and dark mode
+- Adaptive layouts for portrait and landscape orientations
+- Navigation using go_router
+
+---
+
+## Project Structure
+
+The project consists of two main components:
 
 ### Backend
 
-Backend är implementerad i Python med Flask och SQLAlchemy.
+The backend is implemented in Python using Flask and SQLAlchemy.
 
-Backend ansvarar bland annat för:
+The backend is responsible for:
 
-- Autentisering
-- Användare
-- Inlägg
-- Kommentarer
+- Authentication
+- User management
+- Posts
+- Comments
 - Likes
-- Vänskapsrelationer
-- Profildata
-- Kommunikation med databasen
+- Friendships
+- Profile data
+- Database communication
 
-### Flutter-klient
+### Flutter Client
+
 ```bash
-flutter run -d chrome --web-renderer html
+flutter run -d chrome
 ```
-Flutter-klienten innehåller applikationens användargränssnitt.
 
-Koden är uppdelad i:
+The Flutter client contains the application's user interface.
 
-- `screens/` - applikationens olika skärmar
-- `services/` - kommunikation med backend och datahantering
-- `widgets/` - återanvändbara UI-komponenter
+The code is organised into:
 
+- `screens/` - the application's different screens
+- `services/` - backend communication and data management
+- `widgets/` - reusable UI components
 
-### Champion-data
+### Champion Data
 
-Information och bilder för league of legends champions lagras lokalt
-Under flutterprojektets assets-mapp
+Information and images for League of Legends champions are stored
+locally in the Flutter project's assets directory.
+
 ---
 
-# Installation
+## Installation
 
-## Förutsättningar
+### Prerequisites
 
-För att köra projektet krävs:
+The following are required to run the project:
 
 - Python 3
 - pip
 - Flutter SDK
-- Google Chrome för körning av webbversionen
-- Installation av alla python-bibliotek kan göras genom "pip install -r requirements.txt"
+- Google Chrome for running the web version
 
-### Environment variabler
-Skapa en `.env` fil i samma mapp som `app.py`
+All required Python libraries can be installed using:
 
-Filen bör innehålla:
+```bash
+pip install -r requirements.txt
+```
+
+### Environment Variables
+
+Create a `.env` file in the same directory as `app.py`.
+
+The file should contain:
+
+```env
 JWT_SECRET_KEY=your_secret_key
-
-Kontrollera Flutter-installationen med:
----
-## Tester
-Tester finns tillgängligt på python-koden samt 2 widgetar på flutter.
-
-### Python
-```bash
-Kör: pytest --cov=app
 ```
-### Flutter
 
-Kör: 
-```bash
-flutter test
-```
----
-
-## Responsiv design
-Applikationen stödjer både portrait- och landscape-mode.
-
-Samt stödjer de även light och dark mode anpassat efter enhetensinställningar
-
----
-
-## Säkerhet
-Lösenord lagras inte med klartext utan hashas med bcrypt.
-
-Efter lyckad inloggning används JWT för att autentisera efterföljande requests till servern.
-Servern kontrollerar även användarens behörighet innan skyddade operationer genomförs. Exempelvis
-borttagning av inlägg/kommentarer.
-
----
-
-## Författare
-Gustav Ritari
-Projekt utvecklat för kursen TDDD80 vid Linköpings universitet
+Verify your Flutter installation using:
 
 ```bash
 flutter doctor
+```
 
+---
+
+## Testing
+
+Tests are available for the Python backend and two Flutter widgets.
+
+### Python
+
+Run:
+
+```bash
+pytest --cov=app
+```
+
+### Flutter
+
+Run:
+
+```bash
+flutter test
+```
+
+---
+
+## Responsive Design
+
+The application supports both portrait and landscape orientations.
+
+It also supports light and dark mode, adapting to the device's
+system settings.
+
+---
+
+## Security
+
+Passwords are not stored in plain text but are hashed using bcrypt.
+
+After a successful login, JWT is used to authenticate subsequent
+requests to the server.
+
+The server also verifies the user's permissions before performing
+protected operations, such as deleting posts or comments.
+
+---
+
+## Author
+
+Gustav Ritari
+
+Project developed for the TDDD80 course at Linköping University.
